@@ -6,10 +6,12 @@ chat WhatsApp di setiap layanan dan tombol WhatsApp mengambang.
 Desain: modern minimalist sejati, tema gelap dari logo — tanpa kartu,
 tanpa bayangan, tanpa gradasi CSS. Hanya teks, ruang, dan garis halus 1px.
 Tema warna `#121314` (hitam logo), `#FFBD00` (kuning logo), `#F5F5F4` (teks),
-`#A3A3A3` (abu). Layanan & portofolio berupa daftar baris. Logo gelap
-(`assets/logo-jasabangki-dark.jpg`) dipakai sebagai banner hero, monogram B
-navbar (via crop CSS), favicon, dan footer. Logo lama berlatar putih
-(`assets/photo_2026-05-30_12-56-55.jpg`) tetap tersimpan di riwayat Git.
+`#A3A3A3` (abu). Layanan & portofolio berupa daftar baris. Logo gelap (file `ChatGPT Image May 28, 2026, 12_00_54 AM.png` di root repo,
+diunggah manual oleh Riski) di-import di `src/data/content.js` agar Vite
+mem-bundle-nya ke `dist/`; dipakai sebagai banner hero, monogram B navbar
+(via crop CSS), dan footer. Favicon memakai SVG inline (kotak hitam + huruf B
+kuning). Logo lama berlatar putih (`assets/photo_2026-05-30_12-56-55.jpg`)
+tidak dipakai website ini dan tidak ada di repo baru.
 
 ## Isi website
 

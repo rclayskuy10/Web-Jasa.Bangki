@@ -4,9 +4,11 @@
 // ============================================================
 
 export const WA_NUMBER = '6285172100667'
-// Logo Jasa Bangki versi gelap (monogram B hitam + kuning menyala,
-// "JasaBangki") — file kiriman Riski 2026-11-28
-export const LOGO_URL = '/logo-jasabangki-dark.jpg'
+// Logo Jasa Bangki versi gelap — file PNG yang diunggah Riski ke root repo.
+// Di-import langsung agar Vite mem-bundle-nya ke dist/ (lebih aman daripada
+// mengandalkan publicDir, karena nama file mengandung spasi dan koma).
+import logoDark from '../../ChatGPT Image May 28, 2026, 12_00_54 AM.png'
+export const LOGO_URL = logoDark
 export function waLink(message) {
   return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`
 }
