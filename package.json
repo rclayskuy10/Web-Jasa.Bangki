@@ -1,0 +1,1 @@
+{"dependencies":{"react":"19.3.1","react-dom":"19.3.1"},"description":"Website jasa Jasa Bangki — IT Consultant & Solutions (React + Vite)","devDependencies":{"@vitejs/plugin-react":"6.3.0","vite":"8.4.0"},"name":"jasa-bangki","private":true,"scripts":{"build":"vite build","dev":"vite","preview":"vite preview"},"type":"module","version":"2.0.0"}
