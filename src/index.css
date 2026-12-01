@@ -1,157 +1,158 @@
 /* ============================================================
-   Jasa Bangki — Desain B: Hero Kuning, kontras kuat
-   #121314 hitam · #FFBD00 kuning logo · #F5F5F4 teks
-   Logo ditampilkan UTUH, tidak dipotong: hero memakai
-   object-fit contain + bingkai hitam + bayangan besar.
-   Di bawah hero: kartu berdimensi dengan bayangan dan
-   gradasi halus — tidak lagi flat garis tipis saja.
+   Jasa Bangki — Desain C: Terang Premium, logo jelas
+   Latar terang #F7F7F5 · teks hitam #121314 · kuning logo #FFBD00
+   Layout dirapikan: container 960px, jarak antar-section lega,
+   kartu putih berdimensi dengan bayangan lembut, teks kontras
+   tinggi agar enak dibaca. Logo ditampilkan UTUH (contain),
+   tidak dipotong, dengan bingkai + bayangan agar jelas.
+   Kuning hanya untuk aksen/tombol — teks kecil memakai
+   kuning gelap #8A6D00 supaya tetap terbaca di latar terang.
    ============================================================ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
-  --bg: #121314; --surface: #1b1c1d; --surface-2: #222324; --text: #f5f5f4; --grey: #a3a3a3;
-  --line: #2b2c2d; --accent: #ffbd00; --accent-hover: #ffc926; --on-accent: #121314;
-  --shadow: 0 12px 32px rgba(0, 0, 0, .35);
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec;
+  --text: #121314; --grey: #5c5e5e; --grey-light: #6b6e6e;
+  --line: #e3e5e3; --accent: #ffbd00; --accent-hover: #ffc926;
+  --accent-text: #8a6d00; --on-accent: #121314;
+  --shadow: 0 10px 28px rgba(18, 19, 20, .08);
+  --shadow-lg: 0 24px 48px rgba(18, 19, 20, .12);
 }
 html { scroll-behavior: smooth; }
 body {
   font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-  background: var(--bg); color: var(--text); line-height: 1.6;
+  background: var(--bg); color: var(--text); line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
-.container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+.container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
 ::selection { background: var(--accent); color: var(--on-accent); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
 
-/* --- Ritme section --- */
-.section { padding: 96px 0; border-top: 1px solid var(--line); }
-.section-head { margin-bottom: 48px; max-width: 560px; }
+/* --- Ritme section: lega dan konsisten --- */
+.section { padding: 88px 0; border-top: 1px solid var(--line); }
+.section-head { margin-bottom: 40px; max-width: 620px; }
 .eyebrow {
-  color: var(--grey); font-weight: 500; letter-spacing: .16em;
-  text-transform: uppercase; font-size: .75rem; margin-bottom: 16px;
+  color: var(--accent-text); font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; font-size: .75rem; margin-bottom: 14px;
 }
 .section-title {
-  font-size: 1.75rem; font-weight: 600; letter-spacing: -.02em; line-height: 1.25;
+  font-size: 2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.2;
 }
-.section-sub { color: var(--grey); margin-top: 12px; }
+.section-sub { color: var(--grey); margin-top: 12px; font-size: 1.02rem; }
 
 /* --- Tombol & tautan --- */
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
-  padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: .95rem;
+  padding: 13px 24px; border-radius: 999px; font-weight: 700; font-size: .95rem;
   text-decoration: none; border: 1px solid transparent; cursor: pointer;
 }
-.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 8px 20px rgba(255, 189, 0, .25); }
+.btn-primary { background: var(--accent); color: var(--on-accent); box-shadow: 0 8px 20px rgba(255, 189, 0, .35); }
 .btn-primary:hover { background: var(--accent-hover); }
-.btn-light { background: var(--accent); color: var(--on-accent); margin-top: 8px; box-shadow: 0 8px 20px rgba(255, 189, 0, .25); }
-.text-link { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-.text-link:hover { color: var(--accent); }
+.btn-light { background: var(--on-accent); color: var(--accent); margin-top: 8px; box-shadow: 0 8px 20px rgba(18, 19, 20, .25); }
+.text-link { font-weight: 700; color: var(--on-accent); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+.text-link:hover { color: var(--accent-text); }
 
-/* --- Navbar --- */
+/* --- Navbar: terang, logo monogram jelas --- */
 .navbar {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(18,19,20,.92); backdrop-filter: blur(10px);
+  background: rgba(247, 247, 245, .92); backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: -.01em; }
-/* Monogram B dari logo gelap, kini dengan bingkai kuning
-   tebal agar terlihat jelas di navbar yang gelap. */
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 1rem; letter-spacing: -.01em; color: var(--text); }
+/* Monogram B dengan bingkai kuning di navbar terang. */
 .brand-logo {
-  width: 44px; height: 44px; overflow: hidden; flex-shrink: 0;
-  border-radius: 10px; border: 2px solid var(--accent);
-  box-shadow: 0 4px 12px rgba(255, 189, 0, .25); background: #121314;
+  width: 46px; height: 46px; overflow: hidden; flex-shrink: 0;
+  border-radius: 12px; border: 2px solid var(--accent);
+  box-shadow: 0 4px 12px rgba(18, 19, 20, .12); background: #121314;
 }
-.brand-logo img { width: 132px; max-width: none; margin: -10px 0 0 -44px; }
+.brand-logo img { width: 138px; max-width: none; margin: -10px 0 0 -46px; }
 .footer-logo {
   width: 240px; border-radius: 16px; border: 2px solid var(--accent);
-  margin-bottom: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .45);
+  margin-bottom: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
 }
 .nav-links { display: flex; align-items: center; gap: 28px; }
-.nav-links a { text-decoration: none; color: var(--grey); font-size: .92rem; }
+.nav-links a { text-decoration: none; color: var(--grey); font-size: .92rem; font-weight: 500; }
 .nav-links a:hover { color: var(--text); }
-.nav-cta { color: var(--accent) !important; font-weight: 600; }
+.nav-cta { color: var(--accent-text) !important; font-weight: 700; }
 .nav-toggle { display: none; background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--text); }
 
-/* --- Hero: blok kuning besar, logo UTUH --- */
+/* --- Hero: terang, logo UTUH dan besar --- */
 .hero {
-  padding: 72px 0 88px;
-  background: linear-gradient(135deg, #ffbd00 0%, #ffc926 55%, #ffb800 100%);
-  color: var(--on-accent);
+  padding: 80px 0 88px;
+  background: linear-gradient(180deg, #ffffff 0%, #f7f7f5 60%, #f0efea 100%);
+  color: var(--text);
 }
-.hero .eyebrow { color: rgba(18, 19, 20, .65); }
+.hero .eyebrow { color: var(--accent-text); }
 .hero h1 {
   font-size: 3.1rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.08;
-  max-width: 640px; margin: 0 0 20px; color: var(--on-accent);
+  max-width: 680px; margin: 0 0 20px; color: var(--text);
 }
-.hero-desc { color: rgba(18, 19, 20, .78); font-size: 1.1rem; max-width: 520px; }
+.hero-desc { color: var(--grey); font-size: 1.1rem; max-width: 560px; }
 .hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin: 36px 0 0; }
-.hero .btn-primary { background: var(--on-accent); color: var(--accent); box-shadow: 0 12px 28px rgba(18, 19, 20, .35); }
-.hero .btn-primary:hover { background: #000; }
-.hero .text-link { color: var(--on-accent); }
-.hero-socials { color: rgba(18, 19, 20, .65); font-size: .9rem; margin-top: 28px; }
-.hero-socials a { color: var(--on-accent); }
+.hero-socials { color: var(--grey); font-size: .9rem; margin-top: 28px; }
+.hero-socials a { color: var(--text); font-weight: 600; }
 /* Logo UTUH, tidak dipotong: contain + bingkai hitam + bayangan besar. */
 .hero-banner {
-  margin-top: 48px; border: 3px solid var(--on-accent); border-radius: 20px;
-  overflow: hidden; box-shadow: 0 24px 48px rgba(18, 19, 20, .35);
+  margin-top: 48px; border: 2px solid var(--on-accent); border-radius: 20px;
+  overflow: hidden; box-shadow: var(--shadow-lg);
 }
 .hero-banner img { width: 100%; height: auto; object-fit: contain; display: block; }
 
-/* --- Daftar (layanan, produk & portofolio): KARTU berdimensi --- */
+/* --- Daftar (layanan, produk & portofolio): kartu putih --- */
 .list { border-top: none; display: flex; flex-direction: column; gap: 16px; }
 .list-row {
   display: flex; gap: 24px; align-items: flex-start;
-  padding: 28px; border: 1px solid var(--line); border-radius: 18px;
-  background: linear-gradient(180deg, #1e1f20, #1a1b1c);
+  padding: 28px 30px; border: 1px solid var(--line); border-radius: 18px;
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
-.list-row:hover { border-color: rgba(255, 189, 0, .45); }
-.list-no { color: var(--accent); font-size: .85rem; font-weight: 600; padding-top: 4px; min-width: 28px; }
+.list-row:hover { border-color: var(--accent); transform: translateY(-2px); transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; box-shadow: var(--shadow-lg); }
+.list-no { color: var(--accent-text); font-size: .85rem; font-weight: 700; padding-top: 4px; min-width: 28px; }
 .list-main { flex: 1; }
-.list-main h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
+.list-main h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 6px; }
 .list-main p { color: var(--grey); font-size: .95rem; }
-.list-meta { color: var(--grey) !important; font-size: .88rem !important; margin-top: 8px; }
+.list-meta { color: var(--grey-light) !important; font-size: .88rem !important; margin-top: 8px; }
 .list-cat {
-  color: var(--grey); font-weight: 500; letter-spacing: .12em;
+  color: var(--grey); font-weight: 700; letter-spacing: .12em;
   text-transform: uppercase; font-size: .72rem; margin-bottom: 8px;
 }
-.list-link { font-weight: 600; font-size: .92rem; white-space: nowrap; padding-top: 4px; color: var(--accent); }
-.list-link:hover { color: var(--accent-hover); }
+.list-link { font-weight: 700; font-size: .92rem; white-space: nowrap; padding-top: 4px; color: var(--accent-text); }
+.list-link:hover { color: var(--text); }
 
-/* --- Produk: harga kuning, badge kecil --- */
+/* --- Produk: harga hitam tebal, badge kuning gelap --- */
 .product-badge {
-  color: var(--accent); font-size: .72rem; font-weight: 600;
+  color: var(--accent-text); font-size: .72rem; font-weight: 700;
   letter-spacing: .12em; text-transform: uppercase; margin-left: 10px; white-space: nowrap;
 }
 .product-badge.soon { color: var(--grey); }
-.product-price { color: var(--accent) !important; font-weight: 600 !important; font-size: 1rem !important; margin-top: 10px; }
+.product-price { color: var(--text) !important; font-weight: 700 !important; font-size: 1.05rem !important; margin-top: 10px; }
 .product-price s { color: var(--grey); font-weight: 400; margin-right: 8px; }
 .product-price-note { color: var(--grey); font-weight: 400; font-size: .88rem; }
 
-/* --- Cara order: kartu --- */
+/* --- Cara order: kartu putih --- */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; border-top: none; padding-top: 0; }
 .step {
-  background: linear-gradient(180deg, #1e1f20, #1a1b1c);
+  background: var(--surface);
   border: 1px solid var(--line); border-radius: 16px; padding: 24px;
   box-shadow: var(--shadow);
 }
-.step-no { display: block; color: var(--accent); font-size: .85rem; font-weight: 600; margin-bottom: 12px; }
-.step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+.step-no { display: block; color: var(--accent-text); font-size: .85rem; font-weight: 700; margin-bottom: 12px; }
+.step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
 .step p { color: var(--grey); font-size: .92rem; }
 
-/* --- Kenapa: kartu --- */
+/* --- Kenapa: kartu putih --- */
 .why { margin-top: 64px; border-top: 1px solid var(--line); padding-top: 40px; }
 .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 8px; }
 .why-grid > div {
   background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
   padding: 20px 22px; box-shadow: var(--shadow);
 }
-.why-grid strong { display: block; margin-bottom: 4px; font-weight: 600; }
+.why-grid strong { display: block; margin-bottom: 4px; font-weight: 700; }
 .why-grid p { color: var(--grey); font-size: .92rem; }
 
-/* --- FAQ: kartu --- */
+/* --- FAQ: kartu putih --- */
 .faq-list { border-top: none; display: flex; flex-direction: column; gap: 12px; }
 .faq-item {
   border: 1px solid var(--line); border-radius: 14px; padding: 0 20px;
@@ -159,26 +160,26 @@ img { max-width: 100%; display: block; }
 }
 .faq-item button {
   width: 100%; background: none; border: none; padding: 20px 0; font: inherit;
-  font-weight: 600; text-align: left; display: flex; justify-content: space-between; gap: 24px;
+  font-weight: 700; text-align: left; display: flex; justify-content: space-between; gap: 24px;
   cursor: pointer; color: var(--text);
 }
 .faq-sign { color: var(--grey); font-weight: 400; }
 .faq-item p { padding: 0 0 20px; color: var(--grey); max-width: 640px; }
 
-/* --- Kontak: kini gelap dengan tombol kuning, agar tidak
-   dobel dengan hero kuning di atas --- */
-.contact { background: var(--surface); color: var(--text); padding: 96px 0; text-align: left; border-top: 1px solid var(--line); }
-.contact h2 { font-size: 2.25rem; font-weight: 600; letter-spacing: -.02em; margin: 0 0 12px; }
-.contact > .container > p { color: var(--grey); }
-.contact-meta { color: var(--grey) !important; font-size: .9rem; margin-top: 32px; }
-.contact-meta a { color: var(--accent); }
+/* --- Kontak: blok kuning sebagai penutup yang kontras --- */
+.contact { background: linear-gradient(135deg, #ffbd00 0%, #ffc926 100%); color: var(--on-accent); padding: 88px 0; text-align: left; }
+.contact h2 { font-size: 2.25rem; font-weight: 800; letter-spacing: -.02em; margin: 0 0 12px; }
+.contact > .container > p { color: rgba(18, 19, 20, .75); }
+.contact-meta { color: rgba(18, 19, 20, .65) !important; font-size: .9rem; margin-top: 32px; }
+.contact-meta a { color: var(--on-accent); }
 
-/* --- Footer --- */
-.footer { padding: 32px 0; }
+/* --- Footer: gelap sebagai penutup, logo tetap jelas --- */
+.footer { padding: 40px 0; background: #121314; }
 .footer-inner {
   display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-  color: var(--grey); font-size: .9rem;
+  color: #a3a3a3; font-size: .9rem;
 }
+.footer-inner strong { color: #f5f5f4; }
 
 /* --- Floating WA: lingkaran kuning + bayangan --- */
 .floating-wa {
@@ -186,10 +187,10 @@ img { max-width: 100%; display: block; }
   width: 48px; height: 48px; border-radius: 50%;
   background: var(--accent); color: var(--on-accent); text-decoration: none;
   display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, .5);
+  box-shadow: 0 10px 24px rgba(18, 19, 20, .25);
 }
 
-/* --- Responsive --- */
+/* --- Responsive: jaga layout tetap rapi di HP --- */
 @media (max-width: 760px) {
   .section { padding: 64px 0; }
   .hero { padding: 56px 0 64px; }
@@ -198,11 +199,11 @@ img { max-width: 100%; display: block; }
   .contact h2 { font-size: 1.8rem; }
   .steps { grid-template-columns: repeat(2, 1fr); }
   .why-grid { grid-template-columns: 1fr; }
-  .list-row { flex-wrap: wrap; gap: 12px; }
+  .list-row { flex-wrap: wrap; gap: 12px; padding: 22px; }
   .list-link { padding-top: 0; }
   .nav-toggle { display: block; }
   .nav-links {
-    display: none; position: absolute; top: 64px; left: 0; right: 0;
+    display: none; position: absolute; top: 68px; left: 0; right: 0;
     background: var(--bg); flex-direction: column; align-items: flex-start;
     padding: 16px 24px 20px; border-bottom: 1px solid var(--line); gap: 14px;
   }
