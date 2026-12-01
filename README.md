@@ -1,31 +1,39 @@
 # Jasa Bangki — Website Jasa (React + Vite)
 
 Website jasa **Jasa Bangki — IT Consultant & Solutions**, dibangun dengan
-React terbaru (19.3) + Vite (8.4). Satu halaman, responsif, dengan tombol
-chat WhatsApp di setiap layanan dan tombol WhatsApp mengambang.
-Desain: modern minimalist sejati, tema gelap dari logo — tanpa kartu,
-tanpa bayangan, tanpa gradasi CSS. Hanya teks, ruang, dan garis halus 1px.
-Tema warna `#121314` (hitam logo), `#FFBD00` (kuning logo), `#F5F5F4` (teks),
-`#A3A3A3` (abu). Layanan & portofolio berupa daftar baris. Logo gelap (file `ChatGPT Image May 28, 2026, 12_00_54 AM.png` di root repo,
+React (19.3) + Vite (8.4). Satu halaman, responsif, dengan tombol
+chat WhatsApp di setiap layanan/produk dan tombol WhatsApp mengambang.
+Desain saat ini: **Terang Premium** — latar #F7F7F5, teks hitam #121314,
+kuning logo #FFBD00, kartu putih berdimensi dengan bayangan lembut.
+Logo gelap (file `ChatGPT Image May 28, 2026, 12_00_54 AM.png` di root repo,
 diunggah manual oleh Riski) di-import di `src/data/content.js` agar Vite
-mem-bundle-nya ke `dist/`; dipakai sebagai banner hero, monogram B navbar
-(via crop CSS), dan footer. Favicon memakai SVG inline (kotak hitam + huruf B
-kuning). Logo lama berlatar putih (`assets/photo_2026-05-30_12-56-55.jpg`)
-tidak dipakai website ini dan tidak ada di repo baru.
+mem-bundle-nya ke `dist/`; dipakai utuh sebagai banner hero (contain),
+monogram B di navbar, dan footer. Favicon memakai SVG inline (kotak hitam + huruf B
+kuning).
+
+> Catatan performa: file logo di repo masih ~2 MB. Versi terkompres ~220 KB
+> sudah disiapkan — upload menggantikan file yang sama di root repo
+> (tanpa perubahan kode) untuk mempercepat tampilan pertama.
 
 ## Isi website
 
-- **Hero** — hanya jasa: judul, deskripsi layanan, dan tombol konsultasi WhatsApp
-- **Layanan** — 4 layanan, masing-masing dengan tombol WhatsApp yang pesannya sudah terisi otomatis sesuai layanan
+- **Hero** — judul, deskripsi layanan, tombol konsultasi WhatsApp, dan banner logo utuh
+- **Layanan** — 4 layanan, masing-masing dengan tombol WhatsApp yang pesannya sudah terisi otomatis
+- **Produk Siap Pakai** — Kas Kantor, Tabungan Siswa, Arisan (masing-masing Rp750.000 sekali bayar),
+  Kas Kelas (Segera Hadir), dan Paket 3 Aplikasi (Rp1.750.000)
 - **Cara Order** — 4 langkah: Chat WA → Konsultasi & penawaran → Pengerjaan → Serah terima
 - **Portofolio** — Website SD PWS-KLK, Kas Kantor Bangki Solutions
 - **Kenapa Jasa Bangki, FAQ (accordion), Kontak, Footer**
-- **Tombol WhatsApp mengambang** di pojok kanan bawah
+- **Tombol WhatsApp mengambang** berlabel "Chat WA" di pojok kanan bawah
+
+SEO: title + meta description, Open Graph, Twitter card, JSON-LD Organization,
+`robots.txt` di `public/`, `lang="id"`, `<noscript>`. Sitemap dan `og:image`/
+canonical menunggu domain live setelah deploy ke Vercel.
 
 ## Ubah konten tanpa utak-atik komponen
 
 Edit **`src/data/content.js`** saja: nomor WhatsApp, daftar layanan,
-fitur, portofolio, FAQ, dan langkah order semuanya ada di sana.
+produk dan harga, portofolio, FAQ, dan langkah order semuanya ada di sana.
 
 ## Menjalankan lokal
 
@@ -39,7 +47,7 @@ npm run preview  # cek hasil build
 ## Deploy ke Vercel (gratis)
 
 1. Push repo ini ke GitHub (sudah).
-2. Di Vercel: **Add New → Project → Import** repo `rclayskuy10/Web-Link-Jasa.BangKi`.
+2. Di Vercel: **Add New → Project → Import** repo `rclayskuy10/Web-Jasa.BangKi`.
 3. Framework Preset: **Vite**. Build Command: `npm run build`, Output: `dist`.
 4. Deploy — selesai, dapat URL `.vercel.app`.
 

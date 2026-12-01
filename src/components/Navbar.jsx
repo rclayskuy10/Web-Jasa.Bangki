@@ -9,6 +9,7 @@ export default function Navbar() {
     { href: '#portofolio', label: 'Portofolio' },
     { href: '#cara-order', label: 'Cara Order' },
     { href: '#faq', label: 'FAQ' },
+    { href: '#kontak', label: 'Kontak' },
   ]
   return (
     <header className="navbar">
@@ -19,7 +20,7 @@ export default function Navbar() {
           </span>
           <span className="brand-name">Jasa Bangki</span>
         </a>
-        <nav className={`nav-links ${open ? 'open' : ''}`}>
+        <nav id="nav-menu" className={`nav-links ${open ? 'open' : ''}`} aria-label="Navigasi utama">
           {links.map((l) => (
             <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
               {l.label}
@@ -29,7 +30,13 @@ export default function Navbar() {
             Chat WhatsApp →
           </a>
         </nav>
-        <button className="nav-toggle" onClick={() => setOpen(!open)} aria-label="Menu">
+        <button
+          className="nav-toggle"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? 'Tutup menu' : 'Buka menu'}
+          aria-expanded={open}
+          aria-controls="nav-menu"
+        >
           {open ? '✕' : '☰'}
         </button>
       </div>

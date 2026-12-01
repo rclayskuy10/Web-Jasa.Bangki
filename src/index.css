@@ -19,10 +19,19 @@
 }
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  /* Tanpa font eksternal (Google Fonts dihapus demi performa):
+     pakai system font stack agar tidak ada render-blocking. */
+  font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
   background: var(--bg); color: var(--text); line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
+/* Skip link: tersembunyi sampai difokuskan keyboard. */
+.skip-link {
+  position: absolute; left: 16px; top: -48px; z-index: 100;
+  background: var(--on-accent); color: var(--accent);
+  padding: 10px 16px; border-radius: 999px; font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
 a { color: inherit; }
 img { max-width: 100%; display: block; }
 .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
@@ -67,7 +76,9 @@ img { max-width: 100%; display: block; }
   border-radius: 12px; border: 2px solid var(--accent);
   box-shadow: 0 4px 12px rgba(18, 19, 20, .12); background: #121314;
 }
-.brand-logo img { width: 138px; max-width: none; margin: -10px 0 0 -46px; }
+/* Monogram B di tengah gambar logo — object-fit, bukan angka
+   margin ajaib, jadi tidak rapuh kalau logonya diganti. */
+.brand-logo img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .footer-logo {
   width: 240px; border-radius: 16px; border: 2px solid var(--accent);
   margin-bottom: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
@@ -91,6 +102,11 @@ img { max-width: 100%; display: block; }
 }
 .hero-desc { color: var(--grey); font-size: 1.1rem; max-width: 560px; }
 .hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin: 36px 0 0; }
+.hero-trust {
+  list-style: none; display: flex; gap: 8px 20px; flex-wrap: wrap;
+  margin-top: 24px; color: var(--grey); font-size: .92rem; font-weight: 600;
+}
+.hero-trust li::before { content: '✓ '; color: var(--accent-text); font-weight: 700; }
 .hero-socials { color: var(--grey); font-size: .9rem; margin-top: 28px; }
 .hero-socials a { color: var(--text); font-weight: 600; }
 /* Logo UTUH, tidak dipotong: contain + bingkai hitam + bayangan besar. */
@@ -181,13 +197,21 @@ img { max-width: 100%; display: block; }
 }
 .footer-inner strong { color: #f5f5f4; }
 
-/* --- Floating WA: lingkaran kuning + bayangan --- */
+/* --- Floating WA: pill berlabel, bukan cuma simbol ↗ --- */
 .floating-wa {
   position: fixed; right: 20px; bottom: 20px; z-index: 60;
-  width: 48px; height: 48px; border-radius: 50%;
+  height: 48px; padding: 0 18px; border-radius: 999px;
   background: var(--accent); color: var(--on-accent); text-decoration: none;
-  display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: .92rem; font-weight: 700;
   box-shadow: 0 10px 24px rgba(18, 19, 20, .25);
+}
+.floating-wa svg { flex-shrink: 0; }
+/* Label eyebrow di atas blok kuning (seksi Kontak). */
+.eyebrow-light { color: rgba(18, 19, 20, .65); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .list-row:hover { transform: none; }
 }
 
 /* --- Responsive: jaga layout tetap rapi di HP --- */
