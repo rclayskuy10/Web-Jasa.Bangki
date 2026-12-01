@@ -4,9 +4,10 @@
 // ============================================================
 
 export const WA_NUMBER = '6285172100667'
-// Logo Jasa Bangki versi gelap — file PNG yang diunggah Riski ke root repo.
-// Di-import langsung agar Vite mem-bundle-nya ke dist/ (lebih aman daripada
-// mengandalkan publicDir, karena nama file mengandung spasi dan koma).
+// Logo Jasa Bangki versi gelap — MASIH di root repo.
+// PENTING: import ini harus sama dengan lokasi file di GitHub.
+// Kalau logonya sudah dipindah ke assets/, ubah path ini ke
+// '../../assets/logo-jasa-bangki.png' — jangan ubah sebelum itu.
 import logoDark from '../../ChatGPT Image May 28, 2026, 12_00_54 AM.png'
 export const LOGO_URL = logoDark
 export function waLink(message) {
@@ -18,6 +19,32 @@ export const SOCIALS = {
   instagram: 'https://www.instagram.com/jasabangki',
   whatsapp: waLink('Halo Jasa Bangki, saya ingin konsultasi'),
 }
+
+export const TECHS = ['React', 'Next.js', 'Laravel', 'Flutter', 'Google Apps Script', 'AI & Chatbot']
+
+// Angka dampak — HANYA angka yang benar-benar bisa dibuktikan.
+// Jangan isi angka proyek/klien dari ingatan; minta angkanya ke Riski dulu.
+export const STATS = [
+  { value: '3', label: 'Aplikasi siap pakai' },
+  { value: '4', label: 'Layanan utama' },
+  { value: '100%', label: 'Kode & data milik Anda' },
+]
+
+// Tiga prinsip cara kerja — ala "Bangun. Integrasikan. Operasikan."
+export const PRINCIPLES = [
+  {
+    title: 'Satu penanggung jawab',
+    desc: 'Dari konsultasi sampai serah terima, kamu bicara dengan orang yang sama — bukan dilempar ke banyak orang.',
+  },
+  {
+    title: 'Sistem tetap milik Anda',
+    desc: 'Kode, data, dan spreadsheet diserahkan ke kamu. Aplikasi berbasis Google Apps Script, jadi tidak ada biaya hosting bulanan.',
+  },
+  {
+    title: 'Dukungan setelah selesai',
+    desc: 'Setelah go-live, tetap bisa dibantu — perbaikan kecil, panduan penggunaan, dan perawatan sesuai kesepakatan.',
+  },
+]
 
 export const SERVICES = [
   {
@@ -137,6 +164,63 @@ export const BUNDLE = {
     'Halo Jasa Bangki, saya mau beli Paket 3 Aplikasi Bangki Solutions (Rp1.750.000). Bisa dibantu setup-nya?',
 }
 
+// Studi kasus portofolio — Tantangan → Solusi → Hasil.
+export const CASE_STUDIES = [
+  {
+    title: 'Kas Kantor Bangki Solutions',
+    category: 'Sistem Kas Kantor',
+    challenge:
+      'Bendahara kas kantor mencatat iuran 12 anggota di spreadsheet — saldo dan laporan sulit dibaca anggota.',
+    solution:
+      'Web app kas kantor: iuran, pengeluaran, dan saldo dalam satu tempat, admin bisa edit langsung di web, tanggal WIB, plus grafik kategori pengeluaran.',
+    result:
+      'Saldo dan laporan bisa dibaca semua anggota tanpa membuka spreadsheet.',
+    url: null,
+    linkLabel: 'Tanya via WhatsApp',
+    waMessage:
+      'Halo Jasa Bangki, saya ingin tahu lebih lanjut tentang Kas Kantor Bangki Solutions.',
+  },
+  {
+    title: 'Tabungan Siswa Bangki Solutions',
+    category: 'Sistem Tabungan Siswa',
+    challenge:
+      'Setoran dan saldo tabungan siswa tercatat manual per kelas, sulit dicek kapan saja.',
+    solution:
+      'Web app tabungan siswa: setoran, penarikan, saldo per siswa, dan laporan per kelas dalam satu sistem.',
+    result: 'Catatan tabungan tercatat rapi dan saldo tiap siswa bisa dicek kapan saja.',
+    url: null,
+    linkLabel: 'Tanya via WhatsApp',
+    waMessage:
+      'Halo Jasa Bangki, saya ingin tahu lebih lanjut tentang Tabungan Siswa Bangki Solutions.',
+  },
+  {
+    title: 'Arisan Bangki Solutions',
+    category: 'Manajemen Arisan',
+    challenge:
+      'Iuran tiap periode, undian pemenang, dan pencairan dana arisan dikelola manual dan rawan salah catat.',
+    solution:
+      'Web app arisan: iuran per periode, undian pemenang, pencairan dana tercatat, PIN admin tersembunyi, dan periode aktif bisa dipilih manual.',
+    result: 'Arisan berjalan rapi — pemenang bisa ditandai lunas dan laporan siap dibaca.',
+    url: 'https://script.google.com/macros/s/AKfycbwJwoV16t6OkOCH6Z9QtK5-RvdbVXbZZqO_9u-qL1_9RbnmWin2MSbZ-gsqulrmvVjJgA/exec',
+    linkLabel: 'Lihat demo',
+    waMessage:
+      'Halo Jasa Bangki, saya ingin tahu lebih lanjut tentang Arisan Bangki Solutions.',
+  },
+  {
+    title: 'Website SD Pinang Witmas Sejati',
+    category: 'Website Sekolah + Chatbot AI',
+    challenge:
+      'Website sekolah harus tampil profesional untuk akreditasi, dan chatbot lamanya boros token AI.',
+    solution:
+      'Website Next.js dengan visi-misi resmi, galeri, dan chatbot AI yang menjawab pertanyaan sekolah tanpa token — pertanyaan umum baru memakai AI.',
+    result: 'Website rapi dan simetris; pertanyaan sekolah dijawab chatbot secara instan.',
+    url: 'https://sd-pws-klk.vercel.app/',
+    linkLabel: 'Kunjungi website',
+    waMessage:
+      'Halo Jasa Bangki, saya ingin tahu lebih lanjut tentang Website SD Pinang Witmas Sejati.',
+  },
+]
+
 export const STEPS = [
   {
     no: '01',
@@ -160,20 +244,61 @@ export const STEPS = [
   },
 ]
 
-export const PROJECTS = [
+// Tabel harga — hanya harga yang sudah pasti. Layanan custom
+// masih "Hubungi kami" sampai Riski memberi harga "mulai dari".
+export const PRICING = [
   {
-    title: 'Website SD Pinang Witmas Sejati',
-    category: 'Website Sekolah + Chatbot AI',
-    desc: 'Website sekolah lengkap dengan visi-misi resmi, galeri, dan chatbot AI hemat token.',
-    url: 'https://sd-pws-klk.vercel.app/',
-    linkLabel: 'Kunjungi website',
+    group: 'Konsultasi',
+    rows: [
+      {
+        name: 'Konsultasi Awal',
+        desc: '30–60 menit online, 1 topik, ringkasan tertulis singkat.',
+        price: 'Gratis',
+        waMessage: 'Halo Jasa Bangki, saya mau Konsultasi Awal (gratis).',
+      },
+    ],
   },
   {
-    title: 'Kas Kantor Bangki Solutions',
-    category: 'Sistem Kas Kantor',
-    desc: 'Web app kas kantor berbasis Google Apps Script — iuran, pengeluaran, dan saldo mudah dibaca anggota.',
-    url: null,
-    linkLabel: 'Tanya via WhatsApp',
+    group: 'Aplikasi Siap Pakai',
+    rows: [
+      {
+        name: 'Kas Kantor / Tabungan Siswa / Arisan',
+        desc: 'Web app + spreadsheet database, panduan pemasangan dan penggunaan, bantuan setup awal.',
+        price: 'Rp750.000',
+        priceNote: 'Sekali bayar',
+        waMessage: 'Halo Jasa Bangki, saya mau beli aplikasi siap pakai (Rp750.000).',
+      },
+      {
+        name: 'Paket 3 Aplikasi',
+        desc: 'Kas Kantor + Tabungan Siswa + Arisan dalam satu paket.',
+        price: 'Rp1.750.000',
+        priceNote: 'Sekali bayar · hemat Rp500.000',
+        waMessage: 'Halo Jasa Bangki, saya mau beli Paket 3 Aplikasi (Rp1.750.000).',
+      },
+    ],
+  },
+  {
+    group: 'Layanan Custom',
+    rows: [
+      {
+        name: 'Website',
+        desc: 'Company profile / sekolah / toko online, desain sesuai brand, tombol WhatsApp, SEO dasar.',
+        price: 'Hubungi kami',
+        waMessage: 'Halo Jasa Bangki, saya mau tanya harga pembuatan Website.',
+      },
+      {
+        name: 'Aplikasi Custom',
+        desc: 'Sistem sesuai alur kerjamu — kas, inventaris, administrasi, login & hak akses, laporan.',
+        price: 'Hubungi kami',
+        waMessage: 'Halo Jasa Bangki, saya mau tanya harga Aplikasi Custom.',
+      },
+      {
+        name: 'AI & Chatbot',
+        desc: 'Chatbot website yang menjawab dari data usahamu, hemat token AI.',
+        price: 'Hubungi kami',
+        waMessage: 'Halo Jasa Bangki, saya mau tanya harga AI & Chatbot.',
+      },
+    ],
   },
 ]
 
@@ -206,23 +331,12 @@ export const FAQS = [
     q: 'Apakah aplikasinya bisa disesuaikan dengan nama sekolah / kantor saya?',
     a: 'Bisa. Nama, daftar anggota, dan jumlah iuran disesuaikan saat setup awal. Kalau butuh fitur tambahan di luar paket, ceritakan dulu via WhatsApp — akan dibuatkan penawaran terpisah.',
   },
-]
-
-export const WHY_US = [
   {
-    title: 'Satu penanggung jawab',
-    desc: 'Satu penanggung jawab — bukan dilempar ke banyak orang.',
+    q: 'Siapa pemilik kode sumber dan data aplikasi?',
+    a: 'Milik kamu. Setelah serah terima, kode, data, dan spreadsheet diserahkan ke kamu. Komponen umum yang dipakai ulang di banyak proyek tetap bisa kamu gunakan untuk sistem tersebut.',
   },
   {
-    title: 'Komunikasi langsung via WA',
-    desc: 'Fast respons, progres bisa dipantau, tidak berbelit.',
-  },
-  {
-    title: 'Harga transparan di awal',
-    desc: 'Penawaran jelas sebelum pengerjaan, tanpa biaya tersembunyi.',
-  },
-  {
-    title: 'Dukungan setelah selesai',
-    desc: 'Tidak ditinggal setelah serah terima — tetap bisa dibantu.',
+    q: 'Di mana data disimpan?',
+    a: 'Pada infrastruktur yang kamu setujui — umumnya spreadsheet dan Google Apps Script milik kamu sendiri, jadi datanya tetap di tanganmu.',
   },
 ]

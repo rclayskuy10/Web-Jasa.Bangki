@@ -1,4 +1,4 @@
-import { LOGO_URL, SOCIALS } from '../data/content.js'
+import { LOGO_URL, SOCIALS, TECHS } from '../data/content.js'
 
 export default function Hero() {
   return (
@@ -6,18 +6,18 @@ export default function Hero() {
       <div className="container">
         <p className="eyebrow">Jasa Bangki — IT Consultant &amp; Solutions</p>
         <h1 id="hero-title">
-          Butuh website, aplikasi, atau chatbot?
+          Software house untuk aplikasi custom, website, dan chatbot
         </h1>
         <p className="hero-desc">
-          Website, aplikasi, dan chatbot yang rapi, cepat, dan mudah dipakai — untuk sekolah,
-          usaha, dan kantor.
+          Sistem yang menggerakkan operasional sekolah, usaha, dan kantor — kami
+          dampingi dari konsultasi sampai go-live.
         </p>
         <div className="hero-actions">
-          <a className="btn btn-primary" href={SOCIALS.whatsapp} target="_blank" rel="noreferrer">
-            Konsultasi Gratis →
+          <a className="btn btn-primary" href="#layanan">
+            Jelajahi layanan →
           </a>
-          <a className="text-link" href="#layanan">
-            Lihat layanan →
+          <a className="text-link" href="#portofolio">
+            Lihat portofolio →
           </a>
         </div>
         <ul className="hero-trust" aria-label="Keunggulan Jasa Bangki">
@@ -39,6 +39,14 @@ export default function Hero() {
             fetchPriority="high"
             decoding="async"
           />
+        </div>
+        <div className="tech-strip" aria-label="Teknologi yang kami pakai">
+          <span>Teknologi yang kami pakai:</span>
+          <ul>
+            {TECHS.map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

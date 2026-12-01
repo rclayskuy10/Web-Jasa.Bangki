@@ -11,19 +11,23 @@ mem-bundle-nya ke `dist/`; dipakai utuh sebagai banner hero (contain),
 monogram B di navbar, dan footer. Favicon memakai SVG inline (kotak hitam + huruf B
 kuning).
 
-> Catatan performa: file logo di repo masih ~2 MB. Versi terkompres ~220 KB
-> sudah disiapkan — upload menggantikan file yang sama di root repo
-> (tanpa perubahan kode) untuk mempercepat tampilan pertama.
+> Rencana kerapian: pindahkan logo ke `assets/logo-jasa-bangki.png` (versi
+> terkompres ~220 KB sudah disiapkan) dan ubah import di `src/data/content.js`
+> — tapi hanya SETELAH file barunya ada di GitHub, supaya build tidak error.
 
 ## Isi website
 
-- **Hero** — judul, deskripsi layanan, tombol konsultasi WhatsApp, dan banner logo utuh
-- **Layanan** — 4 layanan, masing-masing dengan tombol WhatsApp yang pesannya sudah terisi otomatis
+- **Bar info** — konsultasi gratis via WhatsApp, penawaran transparan di awal
+- **Hero** — headline software house, tombol layanan & portofolio, strip teknologi, banner logo utuh
+- **Dampak** — angka yang bisa dibuktikan (aplikasi siap pakai, layanan, kepemilikan kode & data)
+- **Cara kerja** — satu penanggung jawab, sistem tetap milik Anda, dukungan setelah selesai
+- **Portofolio** — 4 studi kasus (Tantangan → Solusi → Hasil): Kas Kantor, Tabungan Siswa, Arisan, Website SD PWS-KLK
+- **Layanan** — 4 layanan bernomor, masing-masing dengan tombol WhatsApp yang pesannya sudah terisi otomatis
 - **Produk Siap Pakai** — Kas Kantor, Tabungan Siswa, Arisan (masing-masing Rp750.000 sekali bayar),
   Kas Kelas (Segera Hadir), dan Paket 3 Aplikasi (Rp1.750.000)
-- **Cara Order** — 4 langkah: Chat WA → Konsultasi & penawaran → Pengerjaan → Serah terima
-- **Portofolio** — Website SD PWS-KLK, Kas Kantor Bangki Solutions
-- **Kenapa Jasa Bangki, FAQ (accordion), Kontak, Footer**
+- **Cara Order** — 4 langkah: Chat WA → Konsultasi & penawaran → Pengerjaan → Serah terima & dukungan
+- **Harga** — tabel per kelompok: Konsultasi (gratis), Aplikasi Siap Pakai, Layanan Custom (hubungi kami)
+- **FAQ (accordion), Kontak, Footer**
 - **Tombol WhatsApp mengambang** berlabel "Chat WA" di pojok kanan bawah
 
 SEO: title + meta description, Open Graph, Twitter card, JSON-LD Organization,

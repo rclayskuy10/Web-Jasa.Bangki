@@ -1,7 +1,10 @@
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
+import Impact from './components/Impact.jsx'
+import Principles from './components/Principles.jsx'
 import Services from './components/Services.jsx'
 import Products from './components/Products.jsx'
+import Pricing from './components/Pricing.jsx'
 import { Contact, Faq, FloatingWA, Footer, HowItWorks, Portfolio } from './components/Sections.jsx'
 
 export default function App() {
@@ -13,10 +16,13 @@ export default function App() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Impact />
+        <Principles />
+        <Portfolio />
         <Services />
         <Products />
         <HowItWorks />
-        <Portfolio />
+        <Pricing />
         <Faq />
         <Contact />
       </main>

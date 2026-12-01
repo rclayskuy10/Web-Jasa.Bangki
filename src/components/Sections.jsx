@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FAQS, LOGO_URL, PROJECTS, SOCIALS, STEPS, WHY_US, waLink } from '../data/content.js'
+import { CASE_STUDIES, FAQS, LOGO_URL, SOCIALS, STEPS, waLink } from '../data/content.js'
 
 export function HowItWorks() {
   return (
@@ -7,12 +7,15 @@ export function HowItWorks() {
       <div className="container">
         <div className="section-head">
           <p className="eyebrow">Cara Order</p>
-          <h2 className="section-title" id="cara-order-title">Pesan dalam 4 langkah</h2>
+          <h2 className="section-title" id="cara-order-title">Dari kebutuhan ke sistem yang siap dipakai</h2>
+          <p className="section-sub">
+            Alur kerja yang jelas: konsultasi → penawaran → pengerjaan → go-live dan dukungan.
+          </p>
         </div>
         <div className="steps">
           {STEPS.map((s) => (
             <div className="step" key={s.no}>
-              <span className="step-no">{s.no}</span>
+              <span className="step-no">Langkah {s.no}</span>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
             </div>
@@ -30,42 +33,45 @@ export function Portfolio() {
         <div className="section-head">
           <p className="eyebrow">Portofolio</p>
           <h2 className="section-title" id="portofolio-title">Hasil kerja yang sudah jadi</h2>
+          <p className="section-sub">
+            Setiap proyek punya tantangan, solusi, dan hasil yang bisa dicek.
+          </p>
         </div>
-        <div className="list">
-          {PROJECTS.map((p) => (
-            <article className="list-row" key={p.title}>
-              <div className="list-main">
-                <p className="list-cat">{p.category}</p>
-                <h3>{p.title}</h3>
-                <p>{p.desc}</p>
-              </div>
-              {p.url ? (
-                <a className="list-link" href={p.url} target="_blank" rel="noreferrer">
-                  {p.linkLabel} →
+        <div className="case-grid">
+          {CASE_STUDIES.map((c) => (
+            <article className="case-card" key={c.title}>
+              <p className="list-cat">{c.category}</p>
+              <h3>{c.title}</h3>
+              <dl className="case-body">
+                <div>
+                  <dt>Tantangan</dt>
+                  <dd>{c.challenge}</dd>
+                </div>
+                <div>
+                  <dt>Solusi</dt>
+                  <dd>{c.solution}</dd>
+                </div>
+                <div>
+                  <dt>Hasil</dt>
+                  <dd>{c.result}</dd>
+                </div>
+              </dl>
+              {c.url ? (
+                <a className="list-link" href={c.url} target="_blank" rel="noreferrer">
+                  {c.linkLabel} →
                 </a>
               ) : (
                 <a
                   className="list-link"
-                  href={waLink(`Halo Jasa Bangki, saya ingin tahu lebih lanjut tentang proyek: ${p.title}`)}
+                  href={waLink(c.waMessage)}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {p.linkLabel} →
+                  {c.linkLabel} →
                 </a>
               )}
             </article>
           ))}
-        </div>
-        <div className="why">
-          <p className="eyebrow">Kenapa Jasa Bangki</p>
-          <div className="why-grid">
-            {WHY_US.map((w) => (
-              <div key={w.title}>
-                <strong>{w.title}</strong>
-                <p>{w.desc}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
     </section>
@@ -152,6 +158,8 @@ export function Footer() {
             <a href="#layanan">Layanan</a>
             {' · '}
             <a href="#produk">Produk</a>
+            {' · '}
+            <a href="#harga">Harga</a>
             {' · '}
             <a href="#kontak">Kontak</a>
           </p>

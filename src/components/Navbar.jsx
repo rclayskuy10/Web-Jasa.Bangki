@@ -7,11 +7,18 @@ export default function Navbar() {
     { href: '#layanan', label: 'Layanan' },
     { href: '#produk', label: 'Produk' },
     { href: '#portofolio', label: 'Portofolio' },
+    { href: '#harga', label: 'Harga' },
     { href: '#cara-order', label: 'Cara Order' },
     { href: '#faq', label: 'FAQ' },
     { href: '#kontak', label: 'Kontak' },
   ]
   return (
+    <>
+    <div className="announce">
+      <div className="container">
+        Konsultasi gratis via WhatsApp — ceritakan kebutuhanmu, penawaran transparan di awal
+      </div>
+    </div>
     <header className="navbar">
       <div className="container nav-inner">
         <a href="#atas" className="brand">
@@ -41,5 +48,6 @@ export default function Navbar() {
         </button>
       </div>
     </header>
+    </>
   )
 }
