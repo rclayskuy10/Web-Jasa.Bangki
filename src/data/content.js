@@ -66,6 +66,77 @@ export const SERVICES = [
   },
 ]
 
+// ============================================================
+// PRODUK SIAP PAKAI — aplikasi Bangki Solutions yang dijual.
+// Harga di bawah ini harga awal (sekali bayar, bukan bulanan).
+// Edit price / priceNote di sini saja kalau mau mengubah harga.
+// ============================================================
+export const PRODUCTS = [
+  {
+    id: 'kas-kantor',
+    icon: '01',
+    title: 'Kas Kantor Bangki Solutions',
+    badge: 'Siap Pakai',
+    status: 'ready',
+    desc: 'Web app kas kantor berbasis Google Apps Script + Spreadsheet — iuran, pengeluaran, dan saldo mudah dibaca semua anggota.',
+    features: ['Iuran bulanan anggota', 'Pencatatan pengeluaran', 'Saldo & laporan otomatis', 'Admin bisa edit langsung di web', 'Tanggal WIB'],
+    price: 'Rp750.000',
+    priceNote: 'Sekali bayar · bukan bulanan',
+    waMessage:
+      'Halo Jasa Bangki, saya mau beli Kas Kantor Bangki Solutions (Rp750.000). Bisa dibantu setup-nya?',
+  },
+  {
+    id: 'tabungan-siswa',
+    icon: '02',
+    title: 'Tabungan Siswa Bangki Solutions',
+    badge: 'Siap Pakai',
+    status: 'ready',
+    desc: 'Tabungan siswa yang tercatat rapi — setoran, penarikan, dan saldo tiap siswa bisa dilihat kapan saja.',
+    features: ['Setoran & penarikan siswa', 'Saldo per siswa', 'Laporan per kelas', 'Admin bisa edit langsung di web', 'Tanggal WIB'],
+    price: 'Rp750.000',
+    priceNote: 'Sekali bayar · bukan bulanan',
+    waMessage:
+      'Halo Jasa Bangki, saya mau beli Tabungan Siswa Bangki Solutions (Rp750.000). Bisa dibantu setup-nya?',
+  },
+  {
+    id: 'arisan',
+    icon: '03',
+    title: 'Arisan Bangki Solutions',
+    badge: 'Siap Pakai',
+    status: 'ready',
+    desc: 'Manajemen arisan lengkap — anggota, iuran tiap periode, undian pemenang, pencairan dana, dan laporan.',
+    features: ['Iuran per periode', 'Undian pemenang otomatis', 'Pencairan dana tercatat', 'PIN admin tersembunyi', 'Periode aktif bisa dipilih manual'],
+    price: 'Rp750.000',
+    priceNote: 'Sekali bayar · bukan bulanan',
+    demoUrl: 'https://script.google.com/macros/s/AKfycbwJwoV16t6OkOCH6Z9QtK5-RvdbVXbZZqO_9u-qL1_9RbnmWin2MSbZ-gsqulrmvVjJgA/exec',
+    waMessage:
+      'Halo Jasa Bangki, saya mau beli Arisan Bangki Solutions (Rp750.000). Bisa dibantu setup-nya?',
+  },
+  {
+    id: 'kas-kelas',
+    icon: '04',
+    title: 'Kas Kelas Bangki Solutions',
+    badge: 'Segera Hadir',
+    status: 'soon',
+    desc: 'Sama seperti Kas Kantor, tapi untuk kas kelas — setiap kelas punya kas sendiri yang tercatat rapi.',
+    features: ['Iuran kas kelas', 'Pengeluaran kelas', 'Saldo & laporan per kelas', 'Admin bisa edit langsung di web'],
+    price: 'Rp750.000',
+    priceNote: 'Segera hadir · harga awal',
+    waMessage:
+      'Halo Jasa Bangki, saya mau tanya tentang Kas Kelas Bangki Solutions. Kapan bisa dipesan?',
+  },
+]
+
+export const BUNDLE = {
+  title: 'Paket 3 Aplikasi Bangki Solutions',
+  desc: 'Kas Kantor + Tabungan Siswa + Arisan dalam satu paket. Cocok untuk sekolah yang mau semuanya langsung jalan.',
+  price: 'Rp1.750.000',
+  oldPrice: 'Rp2.250.000',
+  priceNote: 'Sekali bayar · hemat Rp500.000',
+  waMessage:
+    'Halo Jasa Bangki, saya mau beli Paket 3 Aplikasi Bangki Solutions (Rp1.750.000). Bisa dibantu setup-nya?',
+}
+
 export const STEPS = [
   {
     no: '01',
@@ -126,6 +197,14 @@ export const FAQS = [
   {
     q: 'Apakah ada garansi / dukungan setelah selesai?',
     a: 'Ada dukungan setelah serah terima untuk hal-hal yang perlu dibantu, misalnya perbaikan kecil atau panduan penggunaan. Detailnya menyesuaikan jenis proyek.',
+  },
+  {
+    q: 'Apa yang saya dapat saat membeli aplikasi siap pakai?',
+    a: 'Web app + spreadsheet database-nya, panduan pemasangan dan penggunaan, serta bantuan setup awal. Aplikasi berbasis Google Apps Script, jadi tidak ada biaya hosting bulanan.',
+  },
+  {
+    q: 'Apakah aplikasinya bisa disesuaikan dengan nama sekolah / kantor saya?',
+    a: 'Bisa. Nama, daftar anggota, dan jumlah iuran disesuaikan saat setup awal. Kalau butuh fitur tambahan di luar paket, ceritakan dulu via WhatsApp — akan dibuatkan penawaran terpisah.',
   },
 ]
 

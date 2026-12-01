@@ -5,6 +5,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
   const links = [
     { href: '#layanan', label: 'Layanan' },
+    { href: '#produk', label: 'Produk' },
     { href: '#portofolio', label: 'Portofolio' },
     { href: '#cara-order', label: 'Cara Order' },
     { href: '#faq', label: 'FAQ' },

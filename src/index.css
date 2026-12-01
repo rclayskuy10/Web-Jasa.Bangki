@@ -101,6 +101,16 @@ img { max-width: 100%; display: block; }
 .list-link { font-weight: 600; font-size: .92rem; white-space: nowrap; padding-top: 4px; color: var(--accent); }
 .list-link:hover { color: var(--accent-hover); }
 
+/* --- Produk: harga kuning, badge kecil, tanpa kartu --- */
+.product-badge {
+  color: var(--accent); font-size: .72rem; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; margin-left: 10px; white-space: nowrap;
+}
+.product-badge.soon { color: var(--grey); }
+.product-price { color: var(--accent) !important; font-weight: 600 !important; font-size: 1rem !important; margin-top: 10px; }
+.product-price s { color: var(--grey); font-weight: 400; margin-right: 8px; }
+.product-price-note { color: var(--grey); font-weight: 400; font-size: .88rem; }
+
 /* --- Cara order: angka kuning, tanpa kotak --- */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; border-top: 1px solid var(--line); padding-top: 32px; }
 .step-no { display: block; color: var(--accent); font-size: .85rem; font-weight: 600; margin-bottom: 12px; }
